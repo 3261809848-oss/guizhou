@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>贵州话·学起来 | 日常方言 + 趣味测验</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Roboto', 'Noto Sans CJK SC', 'PingFang SC', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(125deg, #fff2e0 0%, #ffe6cf 100%);
+      color: #2c2418;
+      padding: 2rem 1.2rem;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, #c0661c, #f0a445);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-weight: 800;
+    }
+    .hero h1 i {
+      background: none;
+      color: #dc822e;
+      font-size: 2.3rem;
+    }
+    .hero .reference-note {
+      font-size: 0.9rem;
+      background: #f0e1cf;
+      display: inline-block;
+      padding: 5px 18px;
+      border-radius: 60px;
+      margin-top: 12px;
+      color: #a5581a;
+      font-weight: 500;
+    }
+
+    .card-panel {
+      background: rgba(255, 250, 240, 0.96);
+      border-radius: 2rem;
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+      padding: 1.8rem 2rem;
+      border: 1px solid #f7e1ca;
+      margin-bottom: 2.5rem;
+    }
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      border-left: 7px solid #e67e22;
+      padding-left: 20px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .dictionary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.2rem;
+    }
+    .dialect-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1rem 1.3rem;
+      transition: 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      border: 1px solid #f1decd;
+    }
+    .dialect-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 22px -12px rgba(130, 70, 20, 0.2);
+    }
+    .mandarin-area {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px dashed #f3d9c2;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+    .mandarin-word {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #3a2a1c;
+    }
+    .guizhou-area {
+      margin-top: 6px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .guizhou-label {
+      font-size: 0.7rem;
+      color: #b97f48;
+      font-weight: 600;
+    }
+    .guizhou-word {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #bf6019;
+    }
+    .region-tag {
+      background: #f6e1cf;
+      border-radius: 20px;
+      padding: 2px 8px;
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: #b45f2b;
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+    .small-note {
+      font-size: 0.7rem;
+      color: #a57648;
+      margin-top: 8px;
+      border-top: 1px solid #f5e5d6;
+      padding-top: 6px;
+    }
+
+    /* 测验区 */
+    .quiz-container {
+      background: #fffaf2;
+      border-radius: 1.8rem;
+      padding: 1.4rem;
+      box-shadow: inset 0 1px 4px #f0e3d4, 0 8px 20px rgba(0,0,0,0.05);
+    }
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+      background: #f6ecdf;
+      padding: 0.6rem 1.2rem;
+      border-radius: 2rem;
+    }
+    .score-board {
+      background: #2c2418;
+      color: #ffe2b5;
+      padding: 6px 20px;
+      border-radius: 40px;
+      font-weight: bold;
+    }
+    .reset-quiz {
+      background: #f0dbca;
+      border: none;
+      padding: 6px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #7b471f;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .reset-quiz:hover {
+      background: #e7c9ad;
+    }
+    .question-text {
+      font-size: 2rem;
+      font-weight: 800;
+      background: #e9ddcf;
+      display: inline-block;
+      padding: 0.4rem 1.8rem;
+      border-radius: 60px;
+      color: #3c2b1b;
+      box-shadow: inset 0 1px 3px #b99a7c, 0 5px 0 #ce9f6e;
+      margin-bottom: 1rem;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin: 1.8rem 0 1rem;
+    }
+    .option-btn {
+      background: #ffffffea;
+      border: 2px solid #f0dbc8;
+      padding: 0.9rem 0.5rem;
+      border-radius: 80px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #4f351d;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: #ffefdf;
+      border-color: #d69c5b;
+    }
+    .option-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .feedback {
+      text-align: center;
+      padding: 10px;
+      border-radius: 50px;
+      background: #efe1d0;
+      margin-top: 15px;
+    }
+    .next-btn {
+      background: #d97a2b;
+      border: none;
+      padding: 10px 26px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: white;
+      border-radius: 40px;
+      margin-top: 15px;
+      cursor: pointer;
+      display: block;
+      width: 180px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 4px 0 #8b4a1a;
+    }
+    .next-btn:active {
+      transform: translateY(2px);
+    }
+    .next-btn:disabled {
+      background: #b9a185;
+      cursor: default;
+    }
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      color: #b27d52;
+      font-size: 0.8rem;
+      border-top: 2px dotted #efd7c2;
+      padding-top: 1.5rem;
+    }
+    @media (max-width: 680px) {
+      .card-panel { padding: 1.3rem; }
+      .question-text { font-size: 1.5rem; }
+      .hero h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>
+      <i class="fas fa-language"></i> 贵州话·学起来
+      <i class="fas fa-pen-fancy"></i>
+    </h1>
+    <div class="reference-note">
+      <i class="fas fa-map-marker-alt"></i> 以贵阳话为主要参照 · 每天用得上
+    </div>
+  </div>
+
+  <!-- 方言词典卡片 (已去除发音提示和拼音) -->
+  <div class="card-panel">
+    <div class="section-title">
+      <i class="fas fa-book"></i>
+      <span>📖 日常贵州话 · 普通话对照</span>
+    </div>
+    <div class="dictionary-grid" id="dictionaryGrid"></div>
+    <div class="small-note" style="text-align:center; margin-top:20px;">
+      <i class="fas fa-info-circle"></i> 注：贵州方言内部存在差异，页面以贵阳话口音为准
+    </div>
+  </div>
+
+  <!-- 互动测验 -->
+  <div class="card-panel">
+    <div class="section-title">
+      <i class="fas fa-gamepad"></i>
+      <span>🎮 贵州话段位挑战 · 看你得行不</span>
+    </div>
+    <div class="quiz-container" id="quizArea">
+      <div class="quiz-header">
+        <span><i class="fa-regular fa-star"></i> 选择题 (随机抽题，每次都不一样)</span>
+        <span class="score-board" id="scoreDisplay">🏆 得分: 0</span>
+        <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-arrows-rotate"></i> 重新开局</button>
+      </div>
+      <div id="quizInner"></div>
+      <div class="small-note" style="text-align:center; margin-top:12px; background:#fff6ed; border-radius:30px; padding:6px;">
+        💡 小提示：贵州不同地区说法可能不同，题目以贵阳话为准，放心挑战！
+      </div>
+    </div>
+  </div>
+  <footer>
+    🌶️ 贵州话以贵阳话为基底 | 多念几遍就顺溜咯<br>
+    <i class="fas fa-smile-wink"></i> 学会之后，找贵州朋友摆哈龙门阵！
+  </footer>
+</div>
+
+<script>
+  // ==================== 方言数据（已移除 pronounce 字段，仅保留核心对照） ====================
+  const vocab = [
+    { mandarin: "干什么", guizhou: "搞哪样", note: "日常疑问", region: "贵阳话" },
+    { mandarin: "很好", guizhou: "好安逸", note: "表示赞美", region: "通用" },
+    { mandarin: "不知道", guizhou: "不求晓得", note: "不清楚", region: "通用" },
+    { mandarin: "快点", guizhou: "跌住点", note: "催促", region: "贵阳话" },
+    { mandarin: "骗人", guizhou: "哄人/扯谎", note: "拆穿谎言", region: "通用" },
+    { mandarin: "小孩", guizhou: "娃儿", note: "称呼孩童", region: "通用" },
+    { mandarin: "聊天", guizhou: "摆龙门阵", note: "闲聊", region: "通用" },
+    { mandarin: "行/可以", guizhou: "要得", note: "爽快答应", region: "通用" },
+    { mandarin: "没空", guizhou: "不得空", note: "没时间", region: "贵阳话" },
+    { mandarin: "好厉害", guizhou: "好凶哦", note: "佩服", region: "通用" },
+    { mandarin: "吃饭", guizhou: "嘁饭喽", note: "开饭", region: "贵阳话" },
+    { mandarin: "笨蛋", guizhou: "哈儿", note: "调侃", region: "贵阳话" },
+    { mandarin: "怎么办", guizhou: "啷个整", note: "发愁", region: "贵阳话" },
+    { mandarin: "老婆", guizhou: "婆娘", note: "口语称呼", region: "通用" },
+    { mandarin: "舒服", guizhou: "安逸惨咯", note: "非常舒服", region: "贵阳话" },
+    { mandarin: "糟糕", guizhou: "拐咯", note: "大事不妙", region: "贵阳话" },
+    { mandarin: "哪里", guizhou: "哪点", note: "疑问地点", region: "通用" },
+    { mandarin: "别客气", guizhou: "客气哪样", note: "不用客气", region: "通用" },
+    { mandarin: "真的吗", guizhou: "真嘞？", note: "真的假的", region: "贵阳话" },
+    { mandarin: "没钱", guizhou: "包包空落落嘞", note: "穷", region: "通用" },
+    { mandarin: "蹲下", guizhou: "跍到", note: "动作", region: "通用" },
+    { mandarin: "打架", guizhou: "干仗", note: "冲突", region: "通用" },
+    { mandarin: "辣椒", guizhou: "海椒", note: "每餐必备", region: "通用" },
+    { mandarin: "玉米", guizhou: "包谷", note: "接地气", region: "通用" },
+    { mandarin: "土豆", guizhou: "洋芋", note: "贵州灵魂", region: "通用" },
+    { mandarin: "一直", guizhou: "紧到", note: "长时间/总是", region: "贵阳话" },
+    { mandarin: "刚才", guizhou: "将将", note: "刚才", region: "通用" },
+    { mandarin: "非常黑", guizhou: "黢黑", note: "黑得很", region: "通用" },
+    { mandarin: "很甜", guizhou: "非甜", note: "口感", region: "通用" },
+    { mandarin: "很差劲", guizhou: "老火", note: "严重/糟糕", region: "通用" },
+    { mandarin: "丢脸", guizhou: "臊皮", note: "丢面子", region: "通用" },
+    { mandarin: "蹲监狱", guizhou: "关笼子", note: "黑话", region: "通用" },
+    { mandarin: "认真点", guizhou: "不要嬉皮笑脸", note: "严肃点", region: "通用" },
+    { mandarin: "等一会儿", guizhou: "等哈哈", note: "稍等", region: "通用" },
+    { mandarin: "好想哭", guizhou: "好想流脸粒水儿", note: "委屈想哭", region: "通用" },
+    { mandarin: "烦人", guizhou: "讨嫌", note: "厌烦", region: "通用" },
+    { mandarin: "角落", guizhou: "卡卡", note: "偏僻角落", region: "通用" },
+    { mandarin: "全部", guizhou: "一哈", note: "所有", region: "贵阳话" },
+    { mandarin: "厉害", guizhou: "扎进", note: "形容厉害、能干", region: "通用" },
+    { mandarin: "目瞪口呆", guizhou: "眼睛都鼓大咯", note: "吃惊的样子", region: "通用" },
+    { mandarin: "朋友", guizhou: "老表", note: "称呼朋友", region: "通用" },
+    { mandarin: "谢谢", guizhou: "系系哈", note: "感谢", region: "贵阳话" },
+    { mandarin: "倒霉", guizhou: "背时", note: "运气差", region: "通用" },
+    { mandarin: "现在", guizhou: "这哈", note: "此刻", region: "贵阳话" },
+    { mandarin: "麻烦", guizhou: "扶累", note: "繁琐/麻烦", region: "通用" },
+    { mandarin: "回家", guizhou: "转接", note: "回家去", region: "贵阳话" },
+    { mandarin: "睡觉", guizhou: "睡瞌睡", note: "去睡觉", region: "通用" },
+    { mandarin: "洗澡", guizhou: "洗噶澡", note: "洗澡", region: "通用" },
+    { mandarin: "逛街", guizhou: "逛该", note: "逛街", region: "贵阳话" },
+    { mandarin: "好吃", guizhou: "好戚", note: "味道美", region: "通用" },
+    { mandarin: "下雨", guizhou: "落雨", note: "下雨天", region: "通用" },
+    { mandarin: "冷天", guizhou: "冷飕飕", note: "天气冷", region: "通用" },
+    { mandarin: "开始吧", guizhou: "架事咯", note: "开始", region: "贵阳话" },
+    { mandarin: "别说了", guizhou: "不要扯咯", note: "别再说", region: "通用" },
+    { mandarin: "我忘了", guizhou: "我忘接求咯", note: "忘记了", region: "通用" },
+    { mandarin: "等一下", guizhou: "等到哈", note: "等候片刻", region: "通用" },
+    { mandarin: "多少钱", guizhou: "好多钱", note: "询问价格", region: "通用" },
+    { mandarin: "便宜点", guizhou: "相因点", note: "砍价", region: "通用" },
+    { mandarin: "了不起", guizhou: "幺不倒台", note: "很厉害/自大", region: "通用" }
+  ];
+
+  // 渲染词典 (无发音提示/拼音)
+  function renderDictionary() {
+    const grid = document.getElementById('dictionaryGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    vocab.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'dialect-card';
+      const regionLabel = item.region ? `<span class="region-tag"><i class="fas fa-location-dot"></i> ${escapeHtml(item.region)}</span>` : '';
+      card.innerHTML = `
+        <div class="mandarin-area">
+          <span class="mandarin-word">${escapeHtml(item.mandarin)}</span>
+        </div>
+        <div class="guizhou-area">
+          <div class="guizhou-label">贵州话 · 地道腔</div>
+          <div class="guizhou-word">${escapeHtml(item.guizhou)}</div>
+          ${regionLabel}
+        </div>
+        <div class="small-note">📌 ${escapeHtml(item.note)}</div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // ---------- 测验逻辑 ----------
+  let currentQuestion = null;
+  let answered = false;
+  let score = 0;
+  let quizContainer = null;
+  let feedbackDiv = null;
+
+  function getRandomDistractors(currentItem, count = 3) {
+    let candidates = vocab.filter(v => v.guizhou !== currentItem.guizhou);
+    let shuffled = [...candidates];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    let dists = shuffled.slice(0, count).map(v => v.guizhou);
+    while (dists.length < count) dists.push("要得");
+    return dists;
+  }
+
+  function generateQuestion() {
+    const randomIndex = Math.floor(Math.random() * vocab.length);
+    const selected = vocab[randomIndex];
+    const correct = selected.guizhou;
+    let options = [correct, ...getRandomDistractors(selected, 3)];
+    options = [...new Set(options)];
+    if (options.length < 2) options.push("安逸得很");
+    for (let i = options.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [options[i], options[j]] = [options[j], options[i]];
+    }
+    return { mandarin: selected.mandarin, correct, options, regionHint: selected.region };
+  }
+
+  function updateScoreUI() {
+    const span = document.getElementById('scoreDisplay');
+    if (span) span.innerText = `🏆 得分: ${score}`;
+  }
+
+  function showMessage(msg, colorHint = null) {
+    if (!feedbackDiv) return;
+    feedbackDiv.innerHTML = `<i class="fas fa-comment"></i> ${msg}`;
+    feedbackDiv.style.background = colorHint || "#efe1d0";
+  }
+
+  function renderQuiz() {
+    if (!quizContainer) return;
+    if (!currentQuestion) currentQuestion = generateQuestion();
+    const q = currentQuestion;
+    const optsHtml = q.options.map(opt => `<button class="option-btn" data-opt="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`).join('');
+    const regionHintText = (q.regionHint && q.regionHint !== "通用") ? `<div style="font-size:0.7rem; margin-top:5px; color:#b97f48;"><i class="fas fa-map-pin"></i> 参考口音：${escapeHtml(q.regionHint)}</div>` : `<div style="font-size:0.7rem; margin-top:5px; color:#b97f48;"><i class="fas fa-map-pin"></i> 参考口音：贵阳话为主</div>`;
+    quizContainer.innerHTML = `
+      <div class="question-box">
+        <div class="question-text">“ ${escapeHtml(q.mandarin)} ”</div>
+        <div style="font-size:0.85rem; color:#b76126;"><i class="fas fa-question-circle"></i> 贵州话怎么讲？</div>
+        ${regionHintText}
+      </div>
+      <div class="options-grid" id="optionsGrid">
+        ${optsHtml}
+      </div>
+      <div class="feedback" id="quizFeedback">✨ 点击选项，测测你的贵州话水平</div>
+      <button class="next-btn" id="nextBtn" disabled>下一题 ➡️</button>
+    `;
+    const gridDiv = document.getElementById('optionsGrid');
+    if (gridDiv) {
+      gridDiv.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          if (answered) {
+            showMessage("已经答过了，点下一题继续", "#f7e2d0");
+            return;
+          }
+          const selected = btn.getAttribute('data-opt');
+          const isCorrect = (selected === currentQuestion.correct);
+          if (isCorrect) {
+            score++;
+            updateScoreUI();
+            showMessage(`✅ 漂亮！“${currentQuestion.correct}” 正宗贵州话！ +1分`, "#e7f5e3");
+          } else {
+            showMessage(`❌ 哎呀！“${currentQuestion.mandarin}” 的贵州话是 “${currentQuestion.correct}”，继续加油～`, "#fce4e1");
+          }
+          answered = true;
+          const allBtns = document.querySelectorAll('.option-btn');
+          allBtns.forEach(btn => { btn.disabled = true; btn.style.opacity = "0.7"; });
+          allBtns.forEach(btn => {
+            if (btn.getAttribute('data-opt') === currentQuestion.correct) {
+              btn.style.backgroundColor = "#c8e6c9";
+              btn.style.border = "2px solid #2e7d32";
+            } else if (btn.getAttribute('data-opt') === selected && selected !== currentQuestion.correct) {
+              btn.style.backgroundColor = "#ffcdd2";
+              btn.style.border = "2px solid #c62828";
+            }
+          });
+          const nextBtn = document.getElementById('nextBtn');
+          if (nextBtn) nextBtn.disabled = false;
+        });
+      });
+    }
+    const nextBtn = document.getElementById('nextBtn');
+    if (nextBtn) {
+      const newNextBtn = nextBtn.cloneNode(true);
+      nextBtn.parentNode.replaceChild(newNextBtn, nextBtn);
+      newNextBtn.addEventListener('click', () => {
+        if (!answered) {
+          showMessage("请先选择答案再继续", "#fff0e0");
+          return;
+        }
+        currentQuestion = generateQuestion();
+        answered = false;
+        renderQuiz();
+      });
+    }
+    feedbackDiv = document.getElementById('quizFeedback');
+  }
+
+  function resetQuiz() {
+    score = 0;
+    answered = false;
+    updateScoreUI();
+    currentQuestion = generateQuestion();
+    renderQuiz();
+    showMessage("✨ 挑战重置！重新开始 ✨", "#fff3e0");
+  }
+
+  function initQuiz() {
+    const inner = document.getElementById('quizInner');
+    if (!inner) return;
+    quizContainer = inner;
+    currentQuestion = generateQuestion();
+    renderQuiz();
+    const resetBtn = document.getElementById('resetQuizBtn');
+    if (resetBtn) resetBtn.addEventListener('click', resetQuiz);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    renderDictionary();
+    initQuiz();
+  });
+</script>
+</body>
+</html>
+  
